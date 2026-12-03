@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业经营分析报告｜2019—2024 年合成教学数据</title>
+<style>
+  :root{
+    --ink:#1b1f24; --muted:#5c6673; --line:#e2e6eb; --bg:#f6f7f9;
+    --accent:#1f4e79; --accent-soft:#eaf1f8; --warn:#8a4b12; --warn-soft:#fdf3e7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+       font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .page{max-width:940px;margin:0 auto;padding:52px 44px 72px;background:#fff;
+        box-shadow:0 1px 3px rgba(20,30,45,.06)}
+  header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:34px}
+  .kicker{font-size:12.5px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:31px;line-height:1.35;margin:0 0 12px;font-weight:700;letter-spacing:.01em}
+  .sub{color:var(--muted);font-size:14.5px}
+  .meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+  .meta div{font-size:13px;color:var(--muted)}
+  .meta b{display:block;font-size:19px;color:var(--ink);font-weight:600;letter-spacing:.02em}
+  h2{font-size:20.5px;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.4}
+  h3{font-size:16px;margin:26px 0 8px;color:var(--accent)}
+  p{margin:0 0 14px}
+  .lead{font-size:16.5px;color:#2b3340}
+  .abstract{background:var(--accent-soft);border:1px solid #d6e3ef;padding:20px 24px;margin:0 0 8px}
+  .abstract p{margin:0 0 8px;font-size:15px}
+  .abstract p:last-child{margin:0}
+  .callout{background:var(--warn-soft);border-left:4px solid #c98a3b;padding:14px 18px;margin:18px 0;font-size:14.5px;color:#4a3520}
+  .callout b{color:var(--warn)}
+  table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:14px}
+  caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding-bottom:7px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  thead th{background:#f2f5f8;border-bottom:1px solid #cfd6de;font-weight:600;font-size:13px;color:#33404f}
+  tbody tr:last-child td{border-bottom:1px solid #cfd6de}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  .figs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0 6px}
+  figure{margin:0}
+  figure img{width:100%;display:block;border:1px solid var(--line);background:#fff}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.6}
+  .full{margin:20px 0 6px}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .card{border:1px solid var(--line);padding:14px 16px;background:#fbfcfd}
+  .card .k{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+  .card .v{font-size:22px;font-weight:600;letter-spacing:.01em}
+  .card .d{font-size:12.5px;color:var(--muted);margin-top:4px}
+  footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.8}
+  code{background:#f1f3f6;padding:1px 5px;font-size:13px;border-radius:2px;
+       font-family:"Cascadia Mono",Consolas,monospace}
+  @media (max-width:720px){
+    .page{padding:28px 20px 48px}
+    .figs{grid-template-columns:1fr}
+    .grid3{grid-template-columns:1fr}
+    h1{font-size:25px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="kicker">Enterprise Panel Analysis · 2019—2024</div>
+  <h1>企业经营分析：从企业年度表到资料截止日的影响</h1>
+  <div class="sub">课程期末考核第一题独立分析报告 · 数据为课程提供的企业合成教学数据，结论不用于解释真实企业经营状况</div>
+  <div class="meta">
+    <div><b>5,026</b>企业年度记录</div>
+    <div><b>1,000</b>家企业</div>
+    <div><b>2019—2024</b>六个报告年度</div>
+    <div><b>3</b>个资料截止日</div>
+  </div>
+</header>
+
+<div class="abstract">
+  <p><b>一句话结论：</b>这套数据的营业收入右偏重尾、利润率主体对称但尾部很厚；行业利润率的「算术平均」与「汇总比率」会给出不同图景；相邻年份的收入变化会因样本范围而反向；资料截止日决定的不只是样本量，还决定「当时能不能作出这个判断」。</p>
+  <p>四问分别对应本报告第一至第四节，两张对比简表分别见表 1 与表 2，全部数值取自本次 Notebook 运行输出。</p>
+</div>
+
+<h2>一、经营表现：收入看中位数，利润率看四分位区间</h2>
+
+<p class="lead">六年合并样本中，营业收入有效记录 4,860 条，利润率有效记录 4,709 条。两项指标的分布形状差别很大：一个严重右偏，一个主体对称但尾部极厚。</p>
+
+<div class="grid3">
+  <div class="card"><div class="k">营业收入 均值 / 中位数</div><div class="v">6,657 / 3,588 万元</div><div class="d">均值是中位数的 1.86 倍</div></div>
+  <div class="card"><div class="k">利润率 均值 / 中位数</div><div class="v">8.23% / 8.05%</div><div class="d">两者仅差 0.18 个百分点</div></div>
+  <div class="card"><div class="k">利润率 四分位区间</div><div class="v">−2.71% — 18.78%</div><div class="d">标准差 16.99%，两端有极端值</div></div>
+</div>
+
+<p>营业收入的四分位数是 1,858 与 7,214 万元，最大值 59.5 亿元，箱形图上箱外拖着一条极长的右尾。这说明绝大多数是中小规模企业，均值主要由少数收入极高的企业抬起。描述「一家典型企业」时应看中位数 3,588 万元，而不是均值 6,657 万元。</p>
+
+<p>利润率的均值与中位数几乎重合（8.23% 与 8.05%），说明主体部分接近对称；但标准差 16.99% 远大于中位数水平，最小值 −52.83%、最大值 250%，两端都有明显离群值。只看均值会得到「行业普遍盈利约一成」的印象，而真实形状是「一半企业在 −2.7% 到 18.8% 之间，另有少数亏损与暴利」。</p>
+
+<div class="figs">
+  <figure><img src="assets/fig_revenue_hist.png" alt="营业收入分布直方图">
+    <figcaption>图 1　营业收入直方图（六年合并）。已截去大于 P99 的 49 条，截去条数写在标题里。</figcaption></figure>
+  <figure><img src="assets/fig_margin_hist.png" alt="利润率分布直方图">
+    <figcaption>图 2　利润率直方图（六年合并）。已截去 P1 以下与 P99 以上共 96 条，截去条数写在标题里。</figcaption></figure>
+  <figure><img src="assets/fig_revenue_box.png" alt="营业收入箱形图">
+    <figcaption>图 3　营业收入箱形图。箱体只覆盖几千万，右尾极长。</figcaption></figure>
+  <figure><img src="assets/fig_margin_box.png" alt="利润率箱形图">
+    <figcaption>图 4　利润率箱形图。箱体窄、离群点多，两侧均有极端值。</figcaption></figure>
+</div>
+
+<div class="callout"><b>读法提醒：</b>本表的均值是「有财报且通过核对的企业」的均值，不是全行业水平。2024 年可确认存续 967 家，其中 44 家当年没有财报记录、3 家有财报但未入选，这些企业若规模偏小，均值会被高估、中位数会被抬高。</div>
+
+<h2>二、指标算法：同一组企业，两种利润率</h2>
+
+<p>按年度与行业分组，仅使用利润率有效的同一批企业，分别计算「算术平均」（每家企业等权）与「汇总比率」（组内净利润合计 ÷ 营业收入合计，按收入加权）。差异最大的是 2022 年服务业。</p>
+
+<table>
+  <caption>表 1　利润率算法对比简表（2022 年 · 服务业）</caption>
+  <thead><tr><th>算法</th><th class="num">有效企业数</th><th class="num">利润率</th><th>权重方式</th></tr></thead>
+  <tbody>
+    <tr><td>算术平均利润率</td><td class="num">187</td><td class="num">10.235%</td><td>每家企业权重相同</td></tr>
+    <tr><td>汇总比率利润率</td><td class="num">187</td><td class="num">5.922%</td><td>按营业收入加权</td></tr>
+    <tr><td>差额（算术 − 汇总）</td><td class="num">—</td><td class="num">4.31 个百分点</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<p>差距来自收入结构：该组营业收入合计 158.9 亿元，最大一家占 37.5%，而它的利润率只有 0.12%。按收入加权的汇总比率被这一家显著拉低；算术平均给 187 家企业同等权重，因此更高。</p>
+
+<div class="callout"><b>结论：</b>两个数都对，但回答的问题不同。「一家典型企业赚多少」用算术平均；「这个行业每 100 元收入留下多少利润」用汇总比率。报告行业利润率时必须写明用的是哪一种，否则同一组数据可以得出相差 4 个百分点的结论。</div>
+
+<h2>三、样本范围：同一对年份，变化方向会反过来</h2>
+
+<p>比较 2021 年与 2020 年的平均营业收入，两种样本范围给出相反结论。全样本每年各用自己的有效企业；平衡样本只保留两年营业收入都有的共同企业。</p>
+
+<table>
+  <caption>表 2　样本范围对比简表（2021 vs 2020 · 平均营业收入）</caption>
+  <thead><tr><th>样本范围</th><th class="num">企业数（上年 / 本年）</th><th class="num">上年均值（万元）</th><th class="num">本年均值（万元）</th><th class="num">差额（万元）</th></tr></thead>
+  <tbody>
+    <tr><td>全样本</td><td class="num">756 / 794</td><td class="num">6,355.93</td><td class="num">6,326.58</td><td class="num" style="color:#1f4e79">−29.35</td></tr>
+    <tr><td>平衡样本</td><td class="num">687 / 687</td><td class="num">6,365.12</td><td class="num">6,588.08</td><td class="num" style="color:#a33a2b">+222.96</td></tr>
+  </tbody>
+</table>
+
+<div class="full">
+  <figure><img src="assets/fig_yoy_scope.png" alt="两种样本范围下相邻年份平均营业收入差额">
+    <figcaption>图 5　相邻年份平均营业收入差额：全样本（蓝）与平衡样本（红）。两条线不完全同向，2021 年一对的方向相反。</figcaption></figure>
+</div>
+
+<p>差别全在「进出的企业」：2020 年新进入样本的企业规模偏小，把 2020 年的均值压低；全样本在 2021 年换了一批企业，就把样本构成的变化误读成了 2021 年的下滑。平衡样本固定同一批 687 家，得到的是「这些企业自身增长了 223 万元」。</p>
+
+<p>同年度、同行业的重点与非重点对比也有类似的口径问题。2023 年制造业：重点企业 51 家，营业收入均值 6,674 万元高于非重点的 5,870 万元，利润率 9.38% 高于 6.82%，但人均营业收入 23.64 万元/人低于非重点的 31.74 万元/人；换成「信息完整样本」后，非重点人均指标由 31.74 降到 28.16，说明逐项有效样本会把员工数缺失的企业排除在外，口径不同、幅度也不同。</p>
+
+<h2>四、披露时点：什么时候知道，决定了能判断什么</h2>
+
+<p>用 <code>2023-07-01</code> 重建 2022 年面板，得到 850 家企业；基准口径同一年是 849 条。按企业编号取并集 851 家：两边都出现 848 家、只在早期出现 2 家、只在基准出现 1 家。差别不是数据错乱，而是「截止日之后才公布的东西，早期真的看不到」。</p>
+
+<table>
+  <caption>表 3　一个企业年度的两时点观察（E000030 · 2022 年）</caption>
+  <thead><tr><th>时点</th><th>报告编号</th><th>公布日期</th><th class="num">营业收入（万元）</th><th class="num">原表资产负债率</th><th class="num">原表 ROE</th></tr></thead>
+  <tbody>
+    <tr><td>早期 2023-07-01</td><td><code>REP-E000030-2022-1</code></td><td>2023-04-15</td><td class="num">6,524.37</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td>基准 2026-01-01</td><td><code>REP-E000030-2022-1</code></td><td>2023-04-15</td><td class="num">6,524.37</td><td class="num">0.319667</td><td class="num">−0.197303</td></tr>
+  </tbody>
+</table>
+
+<p>同一份财报、同一个报告年度，两个时点能看到的记录不同：该报告的原表指标记录 2023-07-24 才公布，晚于早期截止日 18 天，所以早期侧四项比率全空；但财报本身已经公布，早期可以自行算出资产负债率 0.319667——与后来原表公布的值一致。也就是说，<b>早期能对财报作判断，不能对「原表公布的比率是否正确」作判断</b>。</p>
+
+<p>这类「晚公布」不是个案：2022 年共同企业中有 24 家是同一份报告、指标记录晚于早期截止日；另有 52 家换了报告版本（全部存在明确的 <code>supersedes</code> 替代关系），例如 <code>E000018</code> 的 2022 年报由 2023-04-15 的初版（收入 3,334.82 万元、ROE 重算值一 17.34%）修订为 2024-02-01 的版本（收入 3,468.21 万元、ROE 18.67%）。行业属性同样有 31 家由「未知」变为已知，例如 <code>E000026</code> 的属性记录 2023-08-15 才公布。</p>
+
+<div class="callout"><b>研究局限：</b>①数据为合成教学数据，只能演示流程，不能外推真实经济含义；②「早期可判断」与「事后才知道」必须分开陈述，把基准口径倒推回早期会把修订当成当时的错误；③重点企业身份与经营表现之间只是相关，名录本身按规模与贡献遴选，存在选择偏差，要判断「身份是否影响表现」还需入选标准与时点、入选前后的多年面板（事件研究或双重差分）、同行业同规模配对，以及排除同期政策等混杂因素。</div>
+
+<h2>五、口径与可复现性</h2>
+
+<p>原表七份只读，清洗后统一折算为万元；<code>0.03</code> 万元只用于剔除失衡财报，<code>1e-8</code> 只用于判副本等价与剔除企业年度；所有截止日一律为 <code>published_date &lt; 截止日</code>（不含当天）。最终合格企业年度表 5,026 行 × 63 列、1,000 家企业，2019—2024 年分别为 753、786、814、849、903、921 条。</p>
+
+<p>全部代码与运行输出见 <code>第一题-企业经营分析.ipynb</code>；合格企业年度表为 <code>outputs/enterprise_year_panel.csv</code>，统计汇总表为 <code>outputs/sum_*.csv</code>，两张对比简表为 <code>outputs/tab_q8_*.csv</code>，统计图为 <code>outputs/fig_*.png</code>（本报告引用的是 <code>reports/assets/</code> 下的副本）。本报告数值与 Notebook 本次运行输出一致，可用 <code>python scripts/check_consistency.py</code> 复核。</p>
+
+<footer>
+  企业经营分析 · 第一题独立分析报告｜生成日期 2026-12-03｜数据：课程提供的七份企业合成教学数据（2019—2024）<br>
+  本报告由本人调用 AI 依据本轮真实运行结果撰写，数值经与原表、面板与 Notebook 输出逐项核对；结论仅适用于这套合成数据。
+</footer>
+
+</div>
+</body>
+</html>

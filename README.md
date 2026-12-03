@@ -45,8 +45,8 @@ jupyter nbconvert --to notebook --execute --inplace \
 2. 在本目录执行上面的运行入口命令，从头顺序运行。
 3. 核对五个锚点：财表**原始业务行 6992**（3325 + 3667）；按题面顺序处理后**业务行 6980**（剔除失衡 12 条）；会计恒等式三项非空 **6980**；同号副本组 **1758**（尾差等价 1718、实质冲突 **40**）；`supersedes` 修订 **161** 条。
    > 口径提示：若先判恒等式、再处理负值，会得到「三项非空 6986、超限 18」。题面的顺序是先把负值记为缺失、再判「三项均有值」，因此本项目的数是 6980 / 12；两组数字在 Notebook 第 2 小题并列打印，差异来源也写明。
-4. 检查 `outputs/` 生成合格企业年度表、各汇总表、案例表与统计图；`logs/run-baseline.log` 末尾无 Traceback。
-5. 运行 `python scripts/check_consistency.py`，退出码应为 0（校验 `outputs/`、Notebook 锚点与 HTML 报告数值一致）。
+4. 检查 `outputs/` 生成合格企业年度表、11 张统计汇总表（`sum_*.csv`）、两张对比简表（`tab_q8_*.csv`）、案例表与 5 张统计图；`reports/report.html` 可用浏览器直接打开，图资源在 `reports/assets/`；`logs/run-baseline.log` 末尾无 Traceback。
+5. 运行 `python scripts/check_consistency.py`，退出码应为 0（校验面板指标、`outputs/` 产物齐全、HTML 报告数值与汇总表一致）。
 
 ## 目录
 
@@ -64,6 +64,6 @@ jupyter nbconvert --to notebook --execute --inplace \
 ## 本人与 AI 的分工
 
 - **AI**：清洗与连接代码、指标计算、统计表与图、作答文字初稿、HTML 报告生成、提交。
-- **本人**：确定口径取舍；判定 AI 是否读懂项目规则（`notes/ai-log.md`）；运行前预记验证栏数字；回查原表核对关键数值（`notes/review-log.md`）；重启内核复跑；核对 HTML 报告与 Notebook 一致。
+- **本人**：确定口径取舍；判定 AI 是否读懂项目规则（`notes/ai-log.md`）；预记并核对验证栏数字；回查原表核对关键数值（`notes/review-log.md`）；重启内核复跑；核对 HTML 报告与 Notebook 一致。
 
 > 本项目的结论仅适用于这套合成教学数据，不用于解释真实企业经营状况，也不构成因果判断。

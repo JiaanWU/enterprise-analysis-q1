@@ -4,6 +4,7 @@
 用法（在项目根目录）：python scripts/check_consistency.py
 退出码 0 = 全部通过；1 = 有不一致。
 """
+import re
 import sys
 from pathlib import Path
 
@@ -90,6 +91,54 @@ if CASE.is_file():
     check("案例表字段齐全", need <= set(case["项"]))
 else:
     check("案例表存在", False)
+
+# ---------- outputs/ 白名单产物 ----------
+print("\n检查 outputs/ 白名单产物")
+need_files = ["sum_coverage.csv", "sum_missing.csv", "sum_distribution.csv",
+              "sum_industry_margin_algo.csv", "sum_yoy_scope.csv", "sum_key_compare.csv",
+              "sum_cutoff_scope.csv", "sum_cutoff_revision.csv", "sum_cutoff_indicator.csv",
+              "sum_cutoff_attr.csv", "sum_cutoff_roe.csv",
+              "tab_q8_margin_algo.csv", "tab_q8_sample_scope.csv",
+              "fig_revenue_hist.png", "fig_revenue_box.png", "fig_margin_hist.png",
+              "fig_margin_box.png", "fig_yoy_scope.png"]
+missing = [f for f in need_files if not (ROOT / "outputs" / f).is_file()]
+check("统计汇总表、对比简表与统计图齐全", not missing,
+      f"{len(need_files)} 个" if not missing else f"缺 {missing}")
+
+# ---------- HTML 报告 ----------
+print("\n检查 reports/report.html")
+REPORT = ROOT / "reports" / "report.html"
+if not REPORT.is_file():
+    check("独立 HTML 报告存在", False)
+else:
+    check("独立 HTML 报告存在", True)
+    html = REPORT.read_text(encoding="utf-8")
+    norm = html.replace("\u2212", "-").replace(",", "")
+    imgs = re.findall(r'src="([^"]+)"', html)
+    bad = [m for m in imgs if not (REPORT.parent / m).is_file()]
+    check("报告引用的本地图资源可通过相对路径打开", bool(imgs) and not bad,
+          f"{len(imgs)} 个引用" if not bad else f"缺失 {bad}")
+
+    dist = pd.read_csv(ROOT / "outputs" / "sum_distribution.csv", encoding="utf-8-sig")
+    r6 = dist[(dist["年度"].astype(str) == "六年合并") & dist["指标"].str.startswith("营业收入")].iloc[0]
+    m6 = dist[(dist["年度"].astype(str) == "六年合并") & (dist["指标"] == "利润率")].iloc[0]
+    ab = pd.read_csv(ROOT / "outputs" / "tab_q8_margin_algo.csv", encoding="utf-8-sig")
+    sp = pd.read_csv(ROOT / "outputs" / "tab_q8_sample_scope.csv", encoding="utf-8-sig")
+    pairs = [
+        ("面板记录数", f"{len(df)}"),
+        ("企业数", f"{df['firm_id'].nunique()}"),
+        ("营业收入均值", f"{r6['均值']:.0f}"),
+        ("营业收入中位数", f"{r6['中位数']:.0f}"),
+        ("利润率均值", f"{m6['均值'] * 100:.2f}"),
+        ("表1 算术平均", f"{ab.iloc[0]['利润率'] * 100:.3f}"),
+        ("表1 汇总比率", f"{ab.iloc[1]['利润率'] * 100:.3f}"),
+        ("表2 全样本差额", f"{sp.iloc[0]['差额（万元）']:.2f}"),
+        ("表2 平衡样本差额", f"{sp.iloc[1]['差额（万元）']:.2f}"),
+    ]
+    miss = [k for k, v in pairs if v not in norm]
+    check("报告关键数值与 outputs/ 一致", not miss,
+          f"{len(pairs)} 项" if not miss else f"未命中：{miss}")
+    check("报告不含占位或未填充内容", not any(t in html for t in ("TODO", "待填", "NaN", "nan%")), "")
 
 print()
 if fails:
