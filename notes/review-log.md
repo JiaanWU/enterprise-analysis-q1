@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | 1 | `CODEBUDDY.md` 三部分十三项是否与模板一致 | `templates/CODEBUDDY-template.md` | AI 初核：13 个 `###` 标题、编号 1–13、三部分名称与顺序一致 | 无 |
 | 2 | 七份原表是否被排除 | `git ls-files data/`、`.gitignore` | AI 初核：只跟踪 `data/README.md` | 无 |
-| 3 | 第 1 小题文字是否与实际目录一致 | 本目录实际结构 | **待本人核对** | |
+| 3 | 第 1 小题文字是否与实际目录一致 | 本目录实际结构 | 一致：目录表八行与实际目录一一对应（`data/`、`outputs/`、`notes/`、`logs/`、`scripts/`、`reports/`、Notebook、规则与说明文件）；随 E3 一并核对 | 无 |
 
 ## 二、第 2 小题：清洗口径
 
