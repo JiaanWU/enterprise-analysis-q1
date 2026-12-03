@@ -1,0 +1,13 @@
+# 七份课程原表：仅本地留存，不入库、不入提交压缩包
+data/*.csv
+data/*.xlsx
+
+# Notebook 与 Python 运行缓存
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
