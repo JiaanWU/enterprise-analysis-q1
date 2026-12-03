@@ -47,6 +47,7 @@ jupyter nbconvert --to notebook --execute --inplace \
    > 口径提示：若先判恒等式、再处理负值，会得到「三项非空 6986、超限 18」。题面的顺序是先把负值记为缺失、再判「三项均有值」，因此本项目的数是 6980 / 12；两组数字在 Notebook 第 2 小题并列打印，差异来源也写明。
 4. 检查 `outputs/` 生成合格企业年度表、11 张统计汇总表（`sum_*.csv`）、两张对比简表（`tab_q8_*.csv`）、案例表与 5 张统计图；`reports/report.html` 可用浏览器直接打开，图资源在 `reports/assets/`；`logs/run-baseline.log` 末尾无 Traceback。
 5. 运行 `python scripts/check_consistency.py`，退出码应为 0（校验面板指标、`outputs/` 产物齐全、HTML 报告数值与汇总表一致）。
+6. 运行 `python scripts/spot_check.py`，按输出对照 `notes/review-log.md` 的第 8、13、17、22 项填写抽查结论。
 
 ## 目录
 
@@ -59,6 +60,7 @@ jupyter nbconvert --to notebook --execute --inplace \
 | `outputs/` | 合格企业年度表、统计汇总表、指定案例表、统计图（仅此四类） |
 | `reports/report.html` | 第 8 小题独立中文分析报告（含自身样式与本地图资源） |
 | `scripts/check_consistency.py` | 只读校验脚本 |
+| `scripts/spot_check.py` | 人工抽查辅助（第 8、13、17、22 项打印原表证据，只读） |
 | `logs/` | 运行日志 |
 
 ## 本人与 AI 的分工
